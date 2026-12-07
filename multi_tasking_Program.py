@@ -1,8 +1,7 @@
-#Median
+#..Median
 import math
 list_1 = [ 23, 45,45,54,56,34,56,23,25]
 list_1.sort()
-
 if len(list_1) %2 ==0:
     formula_1 = list_1[len(list_1)//2]
     formula_2 = list_1[len(list_1)//2-1]
@@ -11,15 +10,36 @@ if len(list_1) %2 ==0:
 else:
     formula_3 = list_1[len(list_1)//2]
     print(f"The median of the given odd number of the elements is: {formula_3}")
-
-#Mode
-list_2 = [34,45,55,43,23,67,23,233]
+#..Mode
+list_2 = [34,45,55,43,23,67,23,233, 45, 45]
 drawer={}
-
 for element in list_2:
     drawer.setdefault(element,0)
     drawer[element] = drawer[element] + 1
 higher_value = max(drawer.values())
-for element, val in drawer.values():
-    if element == higher_value:
+for element, val in drawer.items():
+    if val == higher_value:
         print(f"Mode is = {element}")
+        break
+#..Mean
+sum_1 = sum(list_1)
+len_1 = len(list_1)
+mean = sum_1//len_1
+print(f"The Mean is: {mean} ")
+#Number Guessing
+import random
+print("Hi! Welcome to Number Guessing Game")
+get_guess = random.randrange(0,10)
+user_guess = int(input("Guess the number"))
+limit = 0
+if user_guess == get_guess:
+    print("Wow! You Guessed it right")
+else:
+    print("Guess remaining: 5")
+    while limit <=5:
+        user_guess
+        if user_guess == get_guess:
+            print("Wow! You Guessed it right")
+            limit = limit + 1
+            break
+    print("Guess remaining: 0")
