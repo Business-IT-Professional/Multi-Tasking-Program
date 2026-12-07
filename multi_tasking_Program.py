@@ -11,3 +11,15 @@ if len(list_1) %2 ==0:
 else:
     formula_3 = list_1[len(list_1)//2]
     print(f"The median of the given odd number of the elements is: {formula_3}")
+
+#Mode
+list_2 = [34,45,55,43,23,67,23,233]
+drawer={}
+
+for element in list_2:
+    drawer.setdefault(element,0)
+    drawer[element] = drawer[element] + 1
+higher_value = max(drawer.values())
+for element, val in drawer.values():
+    if element == higher_value:
+        print(f"Mode is = {element}")
