@@ -27,14 +27,13 @@ vir_dic = {"Charlos":"6767", "chris":"4578", "walliams":"3323"}
 user_ii = input("Enter username :")
 for names in vir_dic.keys():
     if user_ii ==  names:
-        password = getpass.getpass("Enter the password:")
-    if user_ii != names:
-        while user_ii != vir_dic.keys(names):
-            user_ii = input("Enter the username again:")
-    elif user_ii == vir_dic.get(names):
-        password = getpass.getpass("Enter the password:")
+        password = getpass.getpass("Enter the Password:")
         print(f"Welcome! {user_ii}")
-#..Mean
+        while password !=vir_dic.get(names):
+            password = getpass.getpass("Enter the Password:")
+            if password  == vir_dic.get(names):
+                print(f"Welcome! {user_ii}")
+                break#..Mean
 sum_1 = sum(list_1)
 len_1 = len(list_1)
 mean = sum_1//len_1
@@ -57,3 +56,4 @@ else:
         if limit == 5:
             print("Guess remaining: 0")
             break
+#Email
