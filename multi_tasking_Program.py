@@ -21,6 +21,9 @@ for element, val in drawer.items():
     if val == higher_value:
         print(f"Mode is = {element}")
         break
+#Password Authenticator
+import getpass
+
 #..Mean
 sum_1 = sum(list_1)
 len_1 = len(list_1)
@@ -30,16 +33,17 @@ print(f"The Mean is: {mean} ")
 import random
 print("Hi! Welcome to Number Guessing Game")
 get_guess = random.randrange(0,10)
-user_guess = int(input("Guess the number"))
+user_guess = int(input("Guess the number:"))
 limit = 0
 if user_guess == get_guess:
     print("Wow! You Guessed it right")
 else:
     print("Guess remaining: 5")
-    while limit <=5:
-        user_guess
+    while limit <5:
+        limit = limit + 1
+        user_guess = int(input("Guess the number:"))
         if user_guess == get_guess:
             print("Wow! You Guessed it right")
-            limit = limit + 1
+        if limit == 5:
+            print("Guess remaining: 0")
             break
-    print("Guess remaining: 0")
