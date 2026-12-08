@@ -33,7 +33,8 @@ for names in vir_dic.keys():
             password = getpass.getpass("Enter the Password:")
             if password  == vir_dic.get(names):
                 print(f"Welcome! {user_ii}")
-                break#..Mean
+                break
+#..Mean
 sum_1 = sum(list_1)
 len_1 = len(list_1)
 mean = sum_1//len_1
@@ -56,4 +57,25 @@ else:
         if limit == 5:
             print("Guess remaining: 0")
             break
-#Email
+#Email Automation
+import smtplib
+import os
+from dotenv import load_dotenv
+load_dotenv()
+password = os.getenv("PASS_WORD")
+
+
+def email_automation():
+    s_name = input("Enter the Sender Name:")
+    s_email = input("Enter the Sender Email:")
+    r_name = input("Enter the Recipient Name:")
+    r_email = input("Enter the Recipient Email:")
+    info = (f'''Hi!{r_name}, I hope you are doing well and fine, I {s_name} want to tell you something that
+            you are pretty, cute, handsome, genius and clever''')
+    connection = smtplib.SMTP("smtp.gmail.com", 587)
+    connection.starttls()
+    connection.login(s_email, password)
+    connection.sendmail(s_email, r_email, info)
+    print("Email Successfully Sent!")
+
+email_automation()

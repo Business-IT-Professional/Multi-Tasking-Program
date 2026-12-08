@@ -1,12 +1,12 @@
-import getpass
-vir_dic = {"Charlos":"6767", "chris":"4578", "walliams":"3323"}
-user_ii = input("Enter username :")
-for names in vir_dic.keys():
-    if user_ii ==  names:
-        password = getpass.getpass("Enter the Password:")
-        print(f"Welcome! {user_ii}")
-        while password !=vir_dic.get(names):
-            password = getpass.getpass("Enter the Password:")
-            if password  == vir_dic.get(names):
-                print(f"Welcome! {user_ii}")
-                break
+import smtplib
+import os
+from dotenv import loadenv
+loadenv()
+password = os.getenv("PASS_WORD")
+
+print(password)
+def email_automation():
+    s_name = input("Enter the Sender Name:")
+    s_email = input("Enter the Sender Email:")
+    r_name = input("Enter the Recipient Name:")
+    r_email = input("Enter the  Email:")
