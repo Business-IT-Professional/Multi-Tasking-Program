@@ -23,7 +23,17 @@ for element, val in drawer.items():
         break
 #Password Authenticator
 import getpass
-
+vir_dic = {"Charlos":"6767", "chris":"4578", "walliams":"3323"}
+user_ii = input("Enter username :")
+for names in vir_dic.keys():
+    if user_ii ==  names:
+        password = getpass.getpass("Enter the password:")
+    if user_ii != names:
+        while user_ii != vir_dic.keys(names):
+            user_ii = input("Enter the username again:")
+    elif user_ii == vir_dic.get(names):
+        password = getpass.getpass("Enter the password:")
+        print(f"Welcome! {user_ii}")
 #..Mean
 sum_1 = sum(list_1)
 len_1 = len(list_1)

@@ -1,0 +1,11 @@
+import getpass
+vir_dic = {"Charlos":"6767", "chris":"4578", "walliams":"3323"}
+user_ii = input("Enter username :")
+if user_ii ==  vir_dic.keys():
+    password = getpass.getpass("Enter the password:")
+if user_ii != vir_dic.keys():
+    while user_ii != vir_dic.keys():
+        user_ii = input("Enter the username again:")
+elif user_ii == vir_dic.keys():
+    password = getpass.getpass("Enter the password:")
+    print(f"Welcome! {user_ii}")
